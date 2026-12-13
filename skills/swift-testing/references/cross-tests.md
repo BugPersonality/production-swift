@@ -1,0 +1,9 @@
+# Can another implementation satisfy this test?
+
+Construct a transfer list per module against the frozen promise. Include test-only resources, fixtures and helpers needed by the selected public cases. Exclude implementation-specific probes from the exchange and keep them running at home.
+
+A test target or an import spelling alone decides nothing. `@testable import` can expose internals in a testing-enabled build. Try a normal import in the disposable copy. Preserve the same external input and assertion. A call to an internal storage counter cannot demand that the peer have that counter. A test observing a public return through an internal helper may be portable after replacing only setup with public calls. Check package access, SPI, host entitlements, macros and same-module compilation too.
+
+For each direction materialize the receiving production snapshot in a clean disposable tree without Git state or build products. Replace the corresponding contract suite with the peer's portable set, avoiding duplicate discovery. Preserve receiving production, settings and dependencies. Use actual target paths and module names. Where project membership is explicit, attach copies to an equivalent scratch test target or temporary test-only membership. Do not copy the peer's production project over it. Verify membership, resources and [executed names](runners.md) against the transfer list. Give each run separate scratch data, results and service state.
+
+A missing fixture, internal name or empty filter is a setup problem. A previously legal client expression failing against one candidate can itself be a contract failure. Isolate that expression with a positive control. For behavioral differences, record exact input, expected basis and both outcomes. If no portable suite exists, run an independent public client or wire fixture against both, label it substitute evidence and identify remaining gaps.

@@ -1,0 +1,20 @@
+{
+  "name": "production-swift",
+  "interface": {
+    "displayName": "Production Swift"
+  },
+  "plugins": [
+    {
+      "name": "production-swift",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

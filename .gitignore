@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+DerivedData/
+*.xcresult/
+.DS_Store
+__pycache__/
+*_mutated/
+muter_tmp/

@@ -1,0 +1,9 @@
+# When can the next operation start?
+
+**Admission.** Claim only while open, within capacity and before the deadline. Arrange cleanup as part of claiming. If a caller can leave before the worker stops, the permit stays with the worker until actual completion. Avoid holding a lock across await or resuming arbitrary callbacks while locked. Finish the protected transition first, then release retired objects and notify waiters. Account for synchronous deinit effects.
+
+**Continuation bridge.** A cancellation handler may run concurrently or before registration. A callback can fire synchronously. Serialize pending, installed and terminal transitions. Remember early cancellation, cancel a late handle and detach a single continuation before resuming outside the critical section. Ensure exactly one terminal resume, including failure and cancellation. A checked continuation diagnoses misuse without supplying the missing protocol.
+
+**Streams.** Decide whether a full buffer drops, suspends or refuses. AsyncStream buffering can drop values. Inspect yield outcomes and wire termination to upstream cleanup. A bounded buffer alone cannot make a push producer wait. Track partial writes and preserve unread data across interruption. Use monotonic deadlines with the project's clock. A consumer that never requests another element must not hold a connection forever.
+
+**Requests and shutdown.** Determine whether the framework forwards disconnect to the actual work. Bound blocking work separately. Stop admission, stop producers, drain or cancel queued work and join active operations. Release only the claim still owned, preserving the replacement's slot. Distinguish requested cancellation, worker failure and an uncertain [database outcome](../../swift-postgres/SKILL.md). Verify idle stop, cancellation before installation and completion racing replacement with explicit signals.

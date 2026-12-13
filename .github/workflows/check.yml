@@ -1,0 +1,29 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install PyYAML==6.0.3
+      - run: python3 scripts/check-skill.py
+      - run: python3 scripts/check-leaks.py --skip-gitleaks
+      - run: swift --version && xcodebuild -version
+      - run: swift format lint --strict --configuration lints/.swift-format --recursive checks/Lookup
+      - run: python3 scripts/check-lints.py
+      - run: python3 scripts/check-examples.py
+      - run: python3 scripts/check-package.py
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

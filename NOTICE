@@ -1,0 +1,5 @@
+Production Swift is an independent adaptation of Production Rust by Dankosik.
+Source: https://github.com/Dankosik/production-rust/tree/136e81c089adf1ab898018f05862f4e64b9c57b9
+Copyright (c) 2026 Dankosik. MIT OR Apache-2.0.
+The workflow, role structure and checks were adapted. The hygiene scanner was modified for Swift files and redacted output. The original license texts are included.
+No endorsement by the upstream author or Swift project is implied.
